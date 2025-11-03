@@ -45,11 +45,11 @@ pub const gpio = struct {
         };
     }
 
-    pub fn set_output(comptime pin: type) void {
+    pub fn setOutput(comptime pin: type) void {
         cpu.sbi(regs(pin).dir_addr, pin.pin);
     }
 
-    pub fn set_input(comptime pin: type) void {
+    pub fn setInput(comptime pin: type) void {
         cpu.cbi(regs(pin).dir_addr, pin.pin);
     }
 
